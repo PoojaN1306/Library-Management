@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library · modern UI</title>
+  <!-- Font Awesome for icons (optional but adds visual polish) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f4f7fc;
+      padding: 32px 24px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-container {
+      max-width: 1280px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 60px rgba(0, 20, 40, 0.08), 0 8px 24px rgba(0, 20, 40, 0.04);
+      padding: 32px 32px 40px;
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #0b1c33;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    h1 i {
+      color: #2a6df4;
+      font-size: 26px;
+    }
+
+    .subhead {
+      font-size: 15px;
+      color: #5b6f88;
+      margin-bottom: 28px;
+      border-left: 4px solid #2a6df4;
+      padding-left: 16px;
+      background: #f0f5fe;
+      border-radius: 0 12px 12px 0;
+      line-height: 1.4;
+      width: fit-content;
+      padding: 8px 20px 8px 18px;
+    }
+
+    /* ----- form card ----- */
+    .form-card {
+      background: #f9fbfe;
+      border-radius: 24px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+      border: 1px solid #e9edf4;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      transition: box-shadow 0.2s;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 18px 20px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1f3349;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .field-group label i {
+      font-size: 13px;
+      color: #5f7d9c;
+      width: 16px;
+    }
+
+    .field-group input {
+      background: white;
+      border: 1px solid #d9e0ea;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      transition: 0.15s ease;
+      width: 100%;
+      color: #0f263b;
+      font-weight: 450;
+    }
+
+    .field-group input:focus {
+      outline: none;
+      border-color: #2a6df4;
+      box-shadow: 0 0 0 3px rgba(42, 109, 244, 0.12);
+    }
+
+    .field-group input::placeholder {
+      color: #a5b9d0;
+      font-weight: 300;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      grid-column: 1 / -1;
+      padding-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s ease;
+      background: #eef2f7;
+      color: #1f3349;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .btn-primary {
+      background: #1a4cbf;
+      color: white;
+      box-shadow: 0 4px 10px rgba(26, 76, 191, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #0f3d9e;
+      transform: scale(1.01);
+      box-shadow: 0 8px 18px rgba(26, 76, 191, 0.25);
+    }
+
+    .btn-secondary {
+      background: #e9eef5;
+      color: #1f3a5c;
+    }
+
+    .btn-secondary:hover {
+      background: #dce3ee;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #d0d9e6;
+      color: #2f4b6a;
+    }
+
+    .btn-outline:hover {
+      background: #f0f5fe;
+      border-color: #9bb1cc;
+    }
+
+    .btn-danger {
+      background: #d33a4c;
+      color: white;
+    }
+    .btn-danger:hover { background: #b52d3d; }
+
+    .btn-warning {
+      background: #e68a2e;
+      color: white;
+    }
+    .btn-warning:hover { background: #cf751e; }
+
+    .btn i { font-size: 15px; }
+
+    /* ----- message ----- */
+    .message-bar {
+      margin: 12px 0 18px;
+      padding: 10px 18px;
+      border-radius: 40px;
+      background: #e6f3e6;
+      color: #0d5e2b;
+      font-weight: 500;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 1px 4px rgba(0,40,0,0.02);
+      transition: 0.2s ease;
+    }
+
+    .message-bar.error {
+      background: #fde8e8;
+      color: #aa2e3a;
+    }
+
+    .message-bar i { font-size: 16px; }
+
+    /* ----- table ----- */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 20px;
+      border: 1px solid #e6ecf5;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 640px;
+    }
+
+    th {
+      text-align: left;
+      padding: 16px 14px;
+      background: #f5f9ff;
+      color: #1d3a5e;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid #dee6f0;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid #edf2f9;
+      color: #1d3147;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr:hover td {
+      background: #fafcff;
+    }
+
+    .actions-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .actions-cell .btn {
+      padding: 6px 14px;
+      font-size: 12px;
+      border-radius: 30px;
+      background: #f0f4fe;
+      color: #1f4270;
+    }
+
+    .actions-cell .btn-edit {
+      background: #e1ebfa;
+      color: #1a4c8c;
+    }
+    .actions-cell .btn-edit:hover {
+      background: #cddef7;
+    }
+
+    .actions-cell .btn-delete {
+      background: #fee9ec;
+      color: #b13a48;
+    }
+    .actions-cell .btn-delete:hover {
+      background: #fcd7dc;
+    }
+
+    .empty-row td {
+      padding: 40px 14px;
+      text-align: center;
+      color: #6f89a8;
+      font-style: italic;
+      background: #fafcfe;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .app-container { padding: 20px 16px; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-actions { flex-direction: column; align-items: stretch; }
+      .form-actions .btn { justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <h1><i class="fas fa-book-open"></i> Library Management</h1>
+  <div class="subhead"><i class="fas fa-pen-fancy" style="margin-right: 10px;"></i> Manage your collection — add, edit, or remove books</div>
+
+  <!-- form card -->
+  <div class="form-card">
+    <form id="bookForm" onsubmit="return submitForm(event)">
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="id"><i class="fas fa-hashtag"></i> ID</label>
+          <input type="number" id="id" placeholder="e.g. 101" required>
+        </div>
+        <div class="field-group">
+          <label for="title"><i class="fas fa-heading"></i> Title</label>
+          <input type="text" id="title" placeholder="Book title" required>
+        </div>
+        <div class="field-group">
+          <label for="author"><i class="fas fa-user"></i> Author</label>
+          <input type="text" id="author" placeholder="Author name" required>
+        </div>
+        <div class="field-group">
+          <label for="category"><i class="fas fa-tag"></i> Category</label>
+          <input type="text" id="category" placeholder="e.g. Fiction">
+        </div>
+        <div class="field-group">
+          <label for="price"><i class="fas fa-dollar-sign"></i> Price</label>
+          <input type="number" step="0.01" id="price" placeholder="0.00">
+        </div>
+        <div class="field-group">
+          <label for="quantity"><i class="fas fa-cubes"></i> Qty</label>
+          <input type="number" id="quantity" placeholder="0">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="saveBtn"><i class="fas fa-plus-circle"></i> Add Book</button>
+          <button type="button" class="btn btn-secondary" onclick="resetForm()"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- message -->
+  <div id="message" class="message-bar" style="display: none;"><i class="fas fa-check-circle"></i> <span id="messageText"></span></div>
+
+  <!-- table -->
+  <div class="table-wrapper">
+    <table id="booksTable">
+      <thead>
+        <tr>
+          <th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Price</th><th>Qty</th><th style="text-align: center;">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const api = '/books';
+    const tbody = document.getElementById('tableBody');
+    const msgContainer = document.getElementById('message');
+    const msgText = document.getElementById('messageText');
+    const saveBtn = document.getElementById('saveBtn');
+
+    // ----- helpers -----
+    function showMessage(txt, isError = false) {
+      msgText.textContent = txt;
+      msgContainer.style.display = 'flex';
+      msgContainer.className = 'message-bar' + (isError ? ' error' : '');
+      msgContainer.querySelector('i').className = isError ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+      clearTimeout(window._msgTimer);
+      window._msgTimer = setTimeout(() => {
+        msgContainer.style.display = 'none';
+      }, 3200);
+    }
+
+    function escapeHtml(s) {
+      if (!s) return '';
+      return String(s).replace(/[&<>\"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c] || c));
+    }
+
+    // ----- render -----
+    function renderList(books) {
+      if (!books || books.length === 0) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="7"><i class="fas fa-box-open" style="margin-right: 8px;"></i> No books in the library</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = '';
+      books.forEach(b => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${b.id}</strong></td>
+          <td>${escapeHtml(b.title)}</td>
+          <td>${escapeHtml(b.author)}</td>
+          <td>${escapeHtml(b.category || '—')}</td>
+          <td>${b.price != null ? '$' + Number(b.price).toFixed(2) : '—'}</td>
+          <td>${b.quantity ?? '—'}</td>
+          <td style="text-align: center;">
+            <div class="actions-cell" style="justify-content: center;">
+              <button class="btn btn-edit" onclick="editBook(${b.id})"><i class="fas fa-edit"></i> Edit</button>
+              <button class="btn btn-delete" onclick="deleteBook(${b.id})"><i class="fas fa-trash-alt"></i> Delete</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ----- load -----
+    async function loadBooks() {
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="7"><i class="fas fa-spinner fa-pulse"></i> Loading…</td></tr>`;
+      try {
+        const res = await fetch(api);
+        if (!res.ok) throw new Error('Failed to fetch');
+        const data = await res.json();
+        renderList(data || []);
+      } catch (e) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="7"><i class="fas fa-exclamation-triangle" style="color: #b13a48;"></i> Could not load books</td></tr>`;
+        showMessage('Error loading books', true);
+      }
+    }
+
+    // ----- form operations -----
+    function readForm() {
+      return {
+        id: parseInt(document.getElementById('id').value, 10) || 0,
+        title: document.getElementById('title').value.trim(),
+        author: document.getElementById('author').value.trim(),
+        category: document.getElementById('category').value.trim(),
+        price: parseFloat(document.getElementById('price').value) || 0,
+        quantity: parseInt(document.getElementById('quantity').value, 10) || 0
+      };
+    }
+
+    function populateForm(b) {
+      document.getElementById('id').value = b.id;
+      document.getElementById('title').value = b.title || '';
+      document.getElementById('author').value = b.author || '';
+      document.getElementById('category').value = b.category || '';
+      document.getElementById('price').value = b.price ?? '';
+      document.getElementById('quantity').value = b.quantity ?? '';
+      saveBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+    }
+
+    window.resetForm = function() {
+      document.getElementById('bookForm').reset();
+      saveBtn.innerHTML = '<i class="fas fa-plus-circle"></i> Add Book';
+      msgContainer.style.display = 'none';
+    }
+
+    // ----- submit (create/update) -----
+    window.submitForm = async function(e) {
+      e.preventDefault();
+      const book = readForm();
+      if (!book.title || !book.author || !book.id) {
+        showMessage('ID, Title and Author are required', true);
+        return false;
+      }
+      try {
+        // check existence
+        const checkRes = await fetch(api + '/' + book.id);
+        const exists = checkRes.ok;
+
+        let method = 'POST';
+        let successMsg = 'Book added successfully';
+        if (exists) {
+          method = 'PUT';
+          successMsg = 'Book updated';
+        }
+
+        const res = await fetch(api, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(book)
+        });
+        if (!res.ok) throw new Error('Operation failed');
+        showMessage(successMsg);
+        resetForm();
+        loadBooks();
+      } catch (err) {
+        showMessage(err.message || 'Something went wrong', true);
+      }
+      return false;
+    };
+
+    // ----- edit -----
+    window.editBook = async function(id) {
+      try {
+        const res = await fetch(api + '/' + id);
+        if (!res.ok) throw new Error('Book not found');
+        const b = await res.json();
+        populateForm(b);
+        // scroll to form
+        document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) {
+        showMessage('Failed to load book for editing', true);
+      }
+    };
+
+    // ----- delete -----
+    window.deleteBook = async function(id) {
+      if (!confirm(`Delete book #${id} permanently?`)) return;
+      try {
+        const res = await fetch(api + '/' + id, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Delete failed');
+        showMessage('Book deleted');
+        loadBooks();
+      } catch (e) {
+        showMessage('Delete failed', true);
+      }
+    };
+
+    // initial load
+    loadBooks();
+  })();
+</script>
+</body>
+</html>
